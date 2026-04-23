@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎟️ Sorteo Lxkailx - Boleto Aleatorio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Evita seleccionar texto fácilmente, más limpio */
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(18, 25, 45, 0.65);
+            backdrop-filter: blur(3px);
+            border-radius: 64px;
+            padding: 24px 20px 40px 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.2s;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .titulo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #D4AF37);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .titulo p {
+            color: #9aa9c7;
+            font-weight: 500;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .ticket-card {
+            background: #fef7e6;
+            background-image: repeating-linear-gradient(45deg, rgba(212,175,55,0.08) 0px, rgba(212,175,55,0.08) 2px, transparent 2px, transparent 8px);
+            border-radius: 32px;
+            padding: 32px 20px;
+            margin: 18px 0 28px 0;
+            box-shadow: 0 20px 35px -10px black, inset 0 1px 3px rgba(255,255,200,0.8);
+            border: 1px solid #ffdf8c;
+            text-align: center;
+            transition: transform 0.25s ease;
+        }
+
+        .ticket-card:hover {
+            transform: scale(1.01);
+        }
+
+        .boleto-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: #ad8b42;
+            margin-bottom: 16px;
+        }
+
+        .boleto-number {
+            font-family: 'Courier New', 'Fira Code', monospace;
+            font-size: 2.7rem;
+            font-weight: 800;
+            background: #1e1a0c;
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #ffd966;
+            letter-spacing: 2px;
+            word-break: break-word;
+            box-shadow: inset 0 0 0 2px #e6b422, 0 8px 14px rgba(0,0,0,0.2);
+        }
+
+        .badge-excluidos {
+            background: #1e1f2c;
+            display: inline-block;
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 20px;
+            color: #ffb347;
+            font-family: monospace;
+        }
+
+        .btn-random {
+            background: linear-gradient(95deg, #2b2f46, #1b1f32);
+            border: none;
+            width: 85%;
+            padding: 16px 10px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #FFE5B4;
+            cursor: pointer;
+            display: block;
+            margin: 18px auto 12px auto;
+            transition: all 0.2s;
+            box-shadow: 0 8px 0 #0a0c14;
+            font-family: inherit;
+            letter-spacing: 1px;
+        }
+
+        .btn-random:active {
+            transform: translateY(3px);
+            box-shadow: 0 4px 0 #0a0c14;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5f6e8c;
+            margin-top: 28px;
+            border-top: 1px dashed #2e3a55;
+            padding-top: 18px;
+        }
+
+        .random-info {
+            font-size: 0.8rem;
+            color: #c0cbe0;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .boleto-number {
+                font-size: 1.8rem;
+                padding: 8px 16px;
+            }
+            .container {
+                padding: 16px 16px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="titulo">
+        <h1>🎫 LXKAILX 🎫</h1>
+        <p>Boleto exclusivo — un sorteo, una ilusión</p>
+    </div>
+
+    <div class="ticket-card">
+        <div class="boleto-label">TU BOLETO ASIGNADO</div>
+        <div class="boleto-number" id="displayBoleto">⚡ Cargando...</div>
+        <div class="badge-excluidos">
+            🚫 Excluidos: Números 2, 10, 25
+        </div>
+    </div>
+
+    <button class="btn-random" id="nuevoBoletoBtn">🎲 GENERAR BOLETO NUEVO 🎲</button>
+    <div class="random-info">
+        🔄 Cada visita o clic te da un boleto aleatorio <strong>sin los vetados</strong>
+    </div>
+    <div class="footer-text">
+        Boleto-Lxkailx-XXXX • Válido por emoción infinita
+    </div>
+</div>
+
+<script>
+    // Lista base de los boletos (con los numeritos del 1 al 30, pero formato exacto)
+    // Creamos una función para generar todos los códigos del 1 al 30 excepto los prohibidos: 2, 10, 25
+    function construirListaBoletos() {
+        const prohibidos = new Set([2, 10, 25]);
+        const boletosValidos = [];
+        
+        for (let i = 1; i <= 30; i++) {
+            if (!prohibidos.has(i)) {
+                // Formato exacto: "Boleto-Lxkailx-XXXX" con 4 dígitos (ceros a la izquierda)
+                const numeroFormateado = i.toString().padStart(4, '0');
+                boletosValidos.push(`Boleto-Lxkailx-${numeroFormateado}`);
+            }
+        }
+        return boletosValidos;
+    }
+
+    // Todos los boletos posibles SIN incluir los números 2, 10 y 25.
+    const listaBoletosPermitidos = construirListaBoletos();
+    
+    // Validación rápida: deberían ser 27 boletos (30 total - 3 excluidos = 27)
+    console.log("Boletos disponibles:", listaBoletosPermitidos.length);
+    // Aseguramos que no exista el 2,10,25: comprobación extra.
+    const contieneProhibido = listaBoletosPermitidos.some(boleto => 
+        boleto.includes("0002") || boleto.includes("0010") || boleto.includes("0025")
+    );
+    if (!contieneProhibido) {
+        console.log("✅ Validación: ningún boleto prohibido presente.");
+    } else {
+        console.warn("⚠️ ALERTA: Se filtró algún prohibido! Revisar lógica.");
+    }
+
+    // Función que devuelve un elemento aleatorio de la lista permitida
+    function obtenerBoletoAleatorio() {
+        const indice = Math.floor(Math.random() * listaBoletosPermitidos.length);
+        return listaBoletosPermitidos[indice];
+    }
+
+    // Actualizar la UI con un boleto aleatorio
+    function actualizarBoletoEnPantalla() {
+        const boleto = obtenerBoletoAleatorio();
+        const displayElement = document.getElementById("displayBoleto");
+        if (displayElement) {
+            displayElement.textContent = boleto;
+            // Pequeño efecto de fade opcional (sutil)
+            displayElement.style.animation = 'none';
+            displayElement.offsetHeight; // reiniciar
+            displayElement.style.animation = 'fadePop 0.25s ease';
+        }
+    }
+
+    // Añadir animación rápida (si no existe la agregamos via JS Style)
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes fadePop {
+            0% { opacity: 0.5; transform: scale(0.96); letter-spacing: 4px; }
+            100% { opacity: 1; transform: scale(1); letter-spacing: 2px; }
+        }
+        .boleto-number {
+            animation: fadePop 0.2s ease-out;
+            transition: all 0.1s;
+        }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // Cargar un boleto al inicio (primera visita)
+    window.addEventListener("DOMContentLoaded", () => {
+        actualizarBoletoEnPantalla();
+    });
+
+    // Configurar el botón para generar otro boleto (tampoco tocará 2,10,25)
+    const btn = document.getElementById("nuevoBoletoBtn");
+    if (btn) {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            actualizarBoletoEnPantalla();
+        });
+    }
+
+    // También podrías si quieres agregar un efecto de precaución: 
+    // Si por algún extraño motivo alguien ve 0002/0010/0025, se refresca (safety)
+    // Pero nuestra lógica nunca los saca. No obstante, agregamos checker visual:
+    function safetyCheck() {
+        const span = document.getElementById("displayBoleto");
+        if (span) {
+            let texto = span.innerText;
+            if (texto.includes("0002") || texto.includes("0010") || texto.includes("0025")) {
+                console.warn("Safety: Se intentó mostrar prohibido, regenerando...");
+                actualizarBoletoEnPantalla();
+            }
+        }
+    }
+
+    // Cada vez que actualizamos, después de un microsegundo chequeamos por si acaso.
+    const originalActualizar = actualizarBoletoEnPantalla;
+    window.actualizarBoletoEnPantalla = function() {
+        originalActualizar();
+        setTimeout(safetyCheck, 10);
+    };
+    // reemplazar la función global
+    actualizarBoletoEnPantalla = window.actualizarBoletoEnPantalla;
+    // Aplicar al inicio también
+    setTimeout(safetyCheck, 50);
+</script>
+</body>
+</html>
